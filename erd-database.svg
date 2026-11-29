@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="720" font-family="Segoe UI, Arial, sans-serif" viewBox="0 0 940 720">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="crow" markerWidth="16" markerHeight="16" refX="10" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,0 L7,3.5 L10.5,3.5 L10.5,7 L14,7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="940" height="720" fill="#FFFFFF"/>
+
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#0F172A">Java Chat — Database Schema (chat.db) · ER Diagram</text>
+
+  <!-- USERS -->
+  <rect x="40" y="60" width="200" height="160" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="140" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">USERS</text>
+  <line x1="40" y1="96" x2="240" y2="96" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="52" y="114" font-size="11" fill="#334155">id: PK</text>
+  <text x="52" y="132" font-size="11" fill="#334155">username: TEXT UNIQUE</text>
+  <text x="52" y="150" font-size="11" fill="#334155">display_name: TEXT</text>
+  <text x="52" y="168" font-size="11" fill="#334155">password_hash: TEXT</text>
+  <text x="52" y="186" font-size="11" fill="#334155">created_at: INTEGER</text>
+  <text x="52" y="204" font-size="11" fill="#334155">last_seen_at: INTEGER</text>
+
+  <!-- SESSIONS -->
+  <rect x="40" y="290" width="200" height="110" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="140" y="312" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">SESSIONS</text>
+  <line x1="40" y1="326" x2="240" y2="326" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="52" y="344" font-size="11" fill="#334155">id: PK</text>
+  <text x="52" y="362" font-size="11" fill="#334155">user_id: FK → users.id</text>
+  <text x="52" y="380" font-size="11" fill="#334155">ip: TEXT</text>
+  <text x="52" y="398" font-size="11" fill="#334155">connected_at / disconnected_at</text>
+
+  <!-- ROOMS -->
+  <rect x="380" y="40" width="220" height="140" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">ROOMS</text>
+  <line x1="380" y1="76" x2="600" y2="76" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="392" y="94" font-size="11" fill="#334155">id: PK</text>
+  <text x="392" y="112" font-size="11" fill="#334155">name: TEXT</text>
+  <text x="392" y="130" font-size="11" fill="#334155">owner_id: FK → users.id</text>
+  <text x="392" y="148" font-size="11" fill="#334155">is_private / is_default</text>
+  <text x="392" y="166" font-size="11" fill="#334155">created_at / deleted_at</text>
+
+  <!-- MESSAGES -->
+  <rect x="380" y="260" width="220" height="120" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">MESSAGES</text>
+  <line x1="380" y1="296" x2="600" y2="296" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="392" y="314" font-size="11" fill="#334155">id: PK</text>
+  <text x="392" y="332" font-size="11" fill="#334155">room_id: FK → rooms.id</text>
+  <text x="392" y="350" font-size="11" fill="#334155">user_id: FK → users.id</text>
+  <text x="392" y="368" font-size="11" fill="#334155">body / created_at / deleted_at</text>
+
+  <!-- ROOM_MEMBERS -->
+  <rect x="380" y="440" width="220" height="70" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="462" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">ROOM_MEMBERS</text>
+  <line x1="380" y1="476" x2="600" y2="476" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="392" y="494" font-size="11" fill="#334155">room_id: FK → rooms.id</text>
+  <text x="392" y="512" font-size="11" fill="#334155">user_id: FK → users.id</text>
+  <text x="392" y="530" font-size="11" fill="#334155">role / joined_at</text>
+
+  <!-- ROOM_BANS -->
+  <rect x="380" y="560" width="220" height="70" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="582" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">ROOM_BANS</text>
+  <line x1="380" y1="596" x2="600" y2="596" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="392" y="614" font-size="11" fill="#334155">room_id: FK → rooms.id</text>
+  <text x="392" y="632" font-size="11" fill="#334155">user_id: FK → users.id</text>
+  <text x="392" y="650" font-size="11" fill="#334155">banned_by / banned_at</text>
+
+  <!-- relationships -->
+  <g stroke="#2563EB" stroke-width="1.6" fill="none">
+    <line x1="240" y1="120" x2="40" y2="335" marker-end="url(#arr)"/>
+    <line x1="140" y1="200" x2="380" y2="95" marker-end="url(#crow)"/>
+    <line x1="490" y1="180" x2="490" y2="258" marker-end="url(#arr)"/>
+    <line x1="490" y1="380" x2="490" y2="458" marker-end="url(#arr)"/>
+    <line x1="490" y1="540" x2="490" y2="578" marker-end="url(#arr)"/>
+    <line x1="600" y1="300" x2="240" y2="300" marker-end="url(#arr)"/>
+  </g>
+
+  <text x="145" y="255" font-size="11" fill="#2563EB" text-anchor="middle">1 ── *</text>
+  <text x="330" y="70" font-size="11" fill="#2563EB" text-anchor="middle">1 ── 0..1</text>
+  <text x="490" y="196" font-size="11" fill="#2563EB" text-anchor="middle">1 ── *</text>
+  <text x="490" y="366" font-size="11" fill="#2563EB" text-anchor="middle">1 ── *</text>
+  <text x="490" y="556" font-size="11" fill="#2563EB" text-anchor="middle">1 ── *</text>
+  <text x="300" y="290" font-size="11" fill="#2563EB" text-anchor="middle">1 ── *</text>
+
+  <text x="600" y="140" font-size="11" fill="#64748B">users.id</text>
+  <text x="620" y="180" font-size="11" fill="#64748B">messages.room_id</text>
+  <text x="620" y="520" font-size="11" fill="#64748B">rooms.id</text>
+
+  <text x="330" y="300" font-size="12" font-weight="bold" fill="#334155">USER ↔ ROOM (many-to-many)</text>
+  <text x="330" y="320" font-size="11" fill="#64748B">qua ROOM_MEMBERS / ROOM_BANS</text>
+
+  <text x="40" y="700" font-size="11" fill="#64748B">Ghi chu: room_members va room_bans tao tu nhao (user ↔ room). messages.deleted_at / rooms.deleted_at duoc su dung cho xoá mềm.</text>
+</svg>
